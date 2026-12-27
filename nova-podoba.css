@@ -227,3 +227,30 @@
 .nova .nenalezeno h1 { font-size: clamp(2.5rem, 7.2vw, 5.2rem); line-height: 1; letter-spacing: -.02em; max-width: 16ch; }
 .nova .nenalezeno .lead { font-size: var(--fs-m); max-width: 46ch; }
 .nova .nenalezeno .hero-ilustrace { justify-self: start; width: min(420px, 80%); margin: 0 0 12px -2%; }
+
+/* Stránka z odkazů v e-mailech (moje-prihlaska.html): obsah posílá skript, tady je jen jeho vzhled */
+.nova .hlava-strany h1:focus { outline: none; }
+.moje { padding-block: clamp(24px, 4vw, 52px) clamp(56px, 7vw, 96px); }
+.moje > * { max-width: 62ch; }
+.nova .moje h2 { font-size: var(--fs-xl); line-height: 1.15; letter-spacing: 0; margin: 36px 0 .5em; border-top: 3px solid var(--salvej-tmava); padding-top: 16px; }
+.moje .karta { margin: 0 0 20px; }
+.moje .karta p { margin: 0 0 4px; }
+.moje .karta.ok, .moje .karta.chyba { border-radius: 12px; padding: 14px 18px; }
+.moje .karta.ok { background: var(--salvej-svetla); }
+.moje .karta.chyba { background: #FBE7DE; border: 1px solid var(--ruzova); }
+.moje form { margin: 12px 0 0; }
+.moje label, .moje legend { display: block; font-weight: 700; margin: 14px 0 4px; padding: 0; }
+.moje fieldset { border: 0; padding: 0; margin: 0; }
+.moje input:not([type=checkbox]):not([type=radio]), .moje select, .moje textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--text); background: #fff; border: 1.5px solid var(--salvej); border-radius: 12px;
+}
+.moje .btn { margin-top: 14px; }
+.moje .btn + .mala, .moje form + .mala { margin-top: 12px; }
+.moje > .mala:last-child { margin-top: 32px; }
+.moje label.zaskrt { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-weight: 400; }
+.moje label.zaskrt input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--salvej); }
+.moje .hvezdy { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; position: relative; }
+.moje .hvezdy input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.moje .hvezdy label { font-size: 44px; line-height: 1; min-width: 44px; text-align: center; color: #CDBE9F; cursor: pointer; margin: 0; }
+.moje .hvezdy input:checked ~ label, .moje .hvezdy label:hover, .moje .hvezdy label:hover ~ label { color: var(--terakota); }
+.moje .hvezdy input:focus-visible + label { outline: 3px solid var(--salvej-tmava); outline-offset: 2px; border-radius: 6px; }
