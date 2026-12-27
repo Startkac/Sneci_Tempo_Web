@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Přihláška – Šnečí tempo</title>
+<meta name="description" content="Přihláška na lekci Smyslohraní pro děti od 18 měsíců do 6 let s doprovodem. Platba předem převodem.">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Šnečí tempo">
+<meta property="og:title" content="Přihláška – Šnečí tempo">
+<meta property="og:description" content="Přihláška na lekci Smyslohraní pro děti od 18 měsíců do 6 let s doprovodem. Platba předem převodem.">
+<meta property="og:url" content="https://sneci-tempo.cz/prihlaska.html">
+<meta property="og:image" content="https://sneci-tempo.cz/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Usměvavý šnek a nápis Šnečí tempo, Smyslohraní pro děti">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="preload" href="assets/fonts/fuzzybubbles-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fuzzybubbles-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="nova-podoba.css">
+</head>
+<body class="nova">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/snek-ikona-160.webp" alt="" width="46" height="46"><span class="wordmark"><span class="w1">Šnečí</span> <span class="w2">tempo</span></span></a>
+    <a class="btn btn-secondary btn-sm" href="index.html#terminy">Zpět na termíny</a>
+  </div>
+</header>
+<main class="text-page">
+  <div class="hlava-strany">
+    <div class="wrap">
+      <h1>Přihláška na lekci</h1>
+      <p>Vítejte na přihlášce na Smyslohraní! Lekce je pro děti od <span data-vek>18 měsíců až 6 let</span> s doprovodem. Cena zahrnuje vstup pro dítě s dospělým doprovodem a veškerý herní materiál.</p>
+
+      <div class="info-kratce">
+        <p><strong>Jak to funguje:</strong> po odeslání uvidíte platební údaje a pošleme vám je i e-mailem. Zaplaťte převodem do <span data-lhuta>48</span> hodin. Místo je vaše, jakmile platba dorazí.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap prihlaska-obal">
+    <form id="prihlaska" novalidate>
+      <fieldset class="form-card">
+        <legend>Termín</legend>
+        <div class="field">
+          <label for="termin">Vyberte termín <span class="povinne">*</span></label>
+          <select id="termin" name="termin" required><option value="">Vyberte…</option></select>
+        </div>
+        <div id="termin-detail"></div>
+      </fieldset>
+
+      <fieldset class="form-card">
+        <legend>Zákonný zástupce</legend>
+        <div class="field"><label for="rodic-jmeno">Jméno a příjmení <span class="povinne">*</span></label><input type="text" id="rodic-jmeno" name="rodic_jmeno" autocomplete="name" maxlength="100" required><p class="hint">Pod tímto jménem povedeme rezervaci a platbu.</p></div>
+        <div class="row-2">
+          <div class="field"><label for="rodic-email">E-mail <span class="povinne">*</span></label><input type="email" id="rodic-email" name="rodic_email" autocomplete="email" maxlength="120" required><p class="hint">Pošleme sem platební údaje, potvrzení platby a připomenutí před lekcí.</p></div>
+          <div class="field"><label for="rodic-tel">Telefon <span class="povinne">*</span></label><input type="tel" id="rodic-tel" name="rodic_tel" autocomplete="tel" maxlength="30" required><p class="hint">Pro rychlý kontakt, například kdyby lektorka onemocněla.</p></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-card">
+        <legend>Děti</legend>
+        <div class="field">
+          <label for="pocet-deti">Kolik dětí přihlašujete <span class="povinne">*</span></label>
+          <select id="pocet-deti" name="pocet_deti"></select>
+          <p class="hint">Každé dítě zabírá jedno místo z 12, i sourozenci.</p>
+        </div>
+        <div id="kapacita-info"></div>
+        <div id="deti"></div>
+      </fieldset>
+
+      <fieldset class="form-card">
+        <legend>Poznámka</legend>
+        <div class="field">
+          <label for="poznamka">Chcete nám něco vzkázat?</label>
+          <textarea id="poznamka" name="poznamka" rows="3" maxlength="500"></textarea>
+          <p class="hint">Nepovinné. Pokud uvedete zdravotní informaci (např. alergii), použijeme ji jen pro bezpečnost dítěte na lekci.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-card">
+        <legend>Souhlasy</legend>
+        <div class="info-storno">
+          <h2 class="h-mala">Storno podmínky</h2>
+          <p>Přihlášku můžete zrušit odkazem z e-mailu. Při zrušení nejpozději 24 hodin před lekcí vám vrátíme celé kurzovné na účet, nejpozději do 14 dnů od zrušení. Při pozdějším zrušení kurzovné propadá, protože suroviny už máme nakoupené a připravené. Za sebe ale můžete poslat někoho jiného. Pokud lekci zrušíme my, vyberete si jiný termín, nebo vám vrátíme peníze.</p>
+          <p class="mala">Pořadatel: Nespěch, z.&nbsp;s., Martinice 41, 259&nbsp;01 Votice. Lekce vedou Karolína a Eliška. Kontakt: <span data-kontakt>info@sneci-tempo.cz</span></p>
+        </div>
+        <label class="souhlas"><input type="checkbox" name="souhlas_podminky" required><span>Potvrzuji, že jsem se seznámil/a s <a href="podminky.html" target="_blank">obchodními podmínkami (včetně storna) a provozním a bezpečnostním řádem lekce</a> a souhlasím s nimi. Beru na vědomí, že lekce probíhá bez hlídání a po celou dobu nesu plnou odpovědnost za bezpečnost svého dítěte, zejména za to, aby nevdechlo či nesnědlo drobné herní komponenty. <span class="povinne">*</span></span></label>
+        <label class="souhlas"><input type="checkbox" name="gdpr_vedomi" required><span>Beru na vědomí, že pořadatel Nespěch, z.&nbsp;s. zpracovává uvedené osobní údaje moje a mého dítěte za účelem organizace lekce, evidence plateb a nezbytné komunikace. Podrobnosti včetně doby uchování jsou v <a href="gdpr.html" target="_blank">informacích o ochraně osobních údajů</a>. <span class="povinne">*</span></span></label>
+
+        <div class="field volba" role="radiogroup" aria-labelledby="foto-otazka">
+          <p class="label" id="foto-otazka">Fotografie ručiček <span class="povinne">*</span></p>
+          <p class="hint">Souhlasíte, aby pořadatel během lekce fotil detailně výhradně ruce dítěte a herní pomůcky (bez obličeje a bez možnosti dítě poznat) a použil fotky k propagaci lekcí na webu a sociálních sítích? Souhlas je dobrovolný, platí 3 roky a můžete ho kdykoli odvolat e-mailem na <span data-kontakt>info@sneci-tempo.cz</span>.</p>
+          <label class="souhlas"><input type="radio" name="foto" value="ano" required><span><strong>Souhlasím</strong> s focením ručiček a pomůcek pro propagaci.</span></label>
+          <label class="souhlas"><input type="radio" name="foto" value="ne"><span><strong>Nesouhlasím</strong> s pořizováním jakýchkoli fotografií.</span></label>
+        </div>
+
+        <label class="souhlas"><input type="checkbox" name="novinky"><span>Chci dostávat e-mailem informace o nových termínech. Nepovinné, odhlásit se jde kdykoli.</span></label>
+        <label class="souhlas"><input type="checkbox" name="nechci_dotaznik"><span>Po lekci posíláme krátký dotazník, jak se vám líbilo. Pokud ho nechcete, zaškrtněte. Odhlásit se jde i později z každého dotazníku.</span></label>
+      </fieldset>
+
+      <!-- Past na spamovací roboty: člověk toto pole nevidí. -->
+      <div class="skryte" aria-hidden="true"><label for="web">Nevyplňujte</label><input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></div>
+
+      <div class="souhrn" id="souhrn" aria-live="polite"></div>
+      <div id="chyby" aria-live="assertive"></div>
+      <button class="btn btn-primary" type="submit" id="odeslat">Odeslat přihlášku zavazující k platbě</button>
+      <p class="stav-odeslani" id="stav-odeslani" role="status" hidden></p>
+      <p class="hint" id="rezim"></p>
+    </form>
+    <div class="vysledek" id="vysledek" aria-live="polite"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h3>Šnečí tempo</h3><p>Provozovatel: Nespěch, z.&nbsp;s.</p></div>
+      <div><h3>Dokumenty</h3><ul><li><a href="podminky.html">Obchodní podmínky a provozní řád</a></li><li><a href="gdpr.html">Ochrana osobních údajů</a></li></ul></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="assets/js/typografie.js"></script>
+</body>
+</html>
