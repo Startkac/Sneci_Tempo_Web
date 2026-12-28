@@ -57,9 +57,11 @@
   var c = D.ceny || {};
   var maCenu = typeof c.dite === "number";
   var cenaText = maCenu ? c.dite + " Kč" : D.cena;
-  var cenaPozn = maCenu ? "za jedno dítě s dospělým doprovodem" + (typeof c.dalsiDite === "number" && c.dalsiDite !== c.dite ? ", každé další dítě " + c.dalsiDite + " Kč" : "") : D.cenaPoznamka;
+  var cenaPozn = maCenu ? "za jedno dítě s dospělým doprovodem" : D.cenaPoznamka;
+  var maDalsi = maCenu && typeof c.dalsiDite === "number" && c.dalsiDite !== c.dite;
   document.querySelectorAll("[data-cena]").forEach(function (e) { e.textContent = cenaText; if (maCenu) e.classList.remove("ph"); });
   document.querySelectorAll("[data-cena-pozn]").forEach(function (e) { e.textContent = cenaPozn; if (maCenu) e.classList.remove("ph"); });
+  document.querySelectorAll("[data-cena-dalsi]").forEach(function (e) { e.hidden = !maDalsi; if (maDalsi) e.textContent = c.dalsiDite + " Kč za každé další dítě"; });
   document.querySelectorAll("[data-lhuta]").forEach(function (e) { e.textContent = D.lhutaPlatbyHodin; });
   document.querySelectorAll("[data-vek]").forEach(function (e) { if (D.vekDeti) e.textContent = D.vekDeti; });
   document.querySelectorAll("[data-kontakt]").forEach(function (e) { if (D.kontaktEmail) e.textContent = D.kontaktEmail; });
