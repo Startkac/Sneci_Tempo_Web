@@ -26,7 +26,7 @@
       "UID:" + (v.vs || Date.now()) + "@sneci-tempo.cz", "DTSTAMP:" + utc(new Date()),
       "DTSTART;TZID=Europe/Prague:" + mistni(v.den, v.od), "DTEND;TZID=Europe/Prague:" + mistni(v.den, v["do"]),
       "SUMMARY:" + esc("Smyslohraní – " + (v.tema || "Šnečí tempo")),
-      "LOCATION:" + esc(v.misto), "DESCRIPTION:" + esc("Oblečení, které se může ušpinit, a náhradní ponožky. Místo je potvrzené po připsání platby."),
+      "LOCATION:" + esc(v.misto), "DESCRIPTION:" + esc("Pohodlné oblečení, které se může ušpinit, a náhradní oblečení na převlečení. Místo je potvrzené po připsání platby."),
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
