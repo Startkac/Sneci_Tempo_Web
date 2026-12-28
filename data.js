@@ -15,7 +15,7 @@ window.SNECI_DATA = {
   ceny: { dite: 250, dalsiDite: 200 }, // čísla v Kč; v ostrém režimu přijdou z tabulky (list Nastavení)
   lhutaPlatbyHodin: 48,
   maxDeti: 4,
-  vekDeti: "18 měsíců až 6 let",
+  vekDeti: "18 měsíců do 6 let",
   kontaktEmail: "info@sneci-tempo.cz",
 
   mista: [],

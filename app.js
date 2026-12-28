@@ -367,7 +367,7 @@
       });
       if (!d.souhlas_podminky) spatne("souhlas s provozním řádem a storno podmínkami", form.elements.souhlas_podminky);
       if (!d.gdpr_vedomi) spatne("potvrzení informací o osobních údajích", form.elements.gdpr_vedomi);
-      if (!d.foto) spatne("volba u fotografií ručiček", form.querySelector("input[name=foto]"), "Vyberte prosím jednu možnost.");
+      if (!d.foto) spatne("volba u fotografií z lekce", form.querySelector("input[name=foto]"), "Vyberte prosím jednu možnost.");
       if (prvni) { prvni.focus({ preventScroll: true }); prvni.scrollIntoView({ block: "center" }); }
       return ch;
     }

@@ -181,6 +181,7 @@
 .nova .hlava-strany p { font-size: var(--fs-m); max-width: 62ch; }
 .nova .hlava-strany p:last-child { margin-bottom: 0; }
 .nova .hlava-strany .info-kratce { background: none; border-top: 3px solid var(--salvej-tmava); border-radius: 0; padding: 14px 0 0; margin: 26px 0 0; max-width: 62ch; }
+.nova .hlava-strany .info-kratce h2 { font-size: var(--fs-l); line-height: 1.2; letter-spacing: 0; margin: 0 0 6px; padding: 0; }
 
 /* Podmínky a osobní údaje: na počítači nadpis vlevo, text vpravo */
 .nova .clanek { padding-block: clamp(12px, 3vw, 40px) clamp(56px, 7vw, 96px); }

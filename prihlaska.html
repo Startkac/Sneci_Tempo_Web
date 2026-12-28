@@ -21,7 +21,7 @@
 <link rel="preload" href="assets/fonts/fuzzybubbles-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fuzzybubbles-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=27435eb3">
-<link rel="stylesheet" href="nova-podoba.css?v=52287408">
+<link rel="stylesheet" href="nova-podoba.css?v=2771ba15">
 </head>
 <body class="nova">
 <header class="site-header">
@@ -34,10 +34,11 @@
   <div class="hlava-strany">
     <div class="wrap">
       <h1>Přihláška na lekci</h1>
-      <p>Vítejte na přihlášce na Smyslohraní! Lekce je pro děti od <span data-vek>18 měsíců až 6 let</span> s doprovodem. Cena zahrnuje vstup pro dítě s dospělým doprovodem a veškerý herní materiál.</p>
+      <p>Těšíme se, že si k nám přijdete hrát! Naše lekce jsou určené dětem od <span data-vek>18 měsíců do 6 let</span> v doprovodu dospělého. V ceně je zahrnutý vstup pro dítě s doprovodem i veškerý materiál k objevování a tvoření.</p>
 
       <div class="info-kratce">
-        <p><strong>Jak to funguje:</strong> po odeslání uvidíte platební údaje a pošleme vám je i e-mailem. Zaplaťte převodem do <span data-lhuta>48</span> hodin. Místo je vaše, jakmile platba dorazí.</p>
+        <h2 class="h-mala">Jak si zajistit místo?</h2>
+        <p>Po odeslání přihlášky se vám zobrazí platební údaje, které obdržíte také e-mailem. Platbu prosím uhraďte bankovním převodem do <span data-lhuta>48</span> hodin. Jakmile k nám dorazí, máte své místo jisté!</p>
       </div>
     </div>
   </div>
@@ -54,10 +55,10 @@
 
       <fieldset class="form-card">
         <legend>Zákonný zástupce</legend>
-        <div class="field"><label for="rodic-jmeno">Jméno a příjmení <span class="povinne">*</span></label><input type="text" id="rodic-jmeno" name="rodic_jmeno" autocomplete="name" maxlength="100" required><p class="hint">Pod tímto jménem povedeme přihlášku a platbu.</p></div>
+        <div class="field"><label for="rodic-jmeno">Jméno a příjmení <span class="povinne">*</span></label><input type="text" id="rodic-jmeno" name="rodic_jmeno" autocomplete="name" maxlength="100" required><p class="hint">Pod tímto jménem evidujeme vaši přihlášku.</p></div>
         <div class="row-2">
-          <div class="field"><label for="rodic-email">E-mail <span class="povinne">*</span></label><input type="email" id="rodic-email" name="rodic_email" autocomplete="email" maxlength="120" required><p class="hint">Pošleme sem platební údaje, potvrzení platby a připomenutí před lekcí.</p></div>
-          <div class="field"><label for="rodic-tel">Telefon <span class="povinne">*</span></label><input type="tel" id="rodic-tel" name="rodic_tel" autocomplete="tel" maxlength="30" required><p class="hint">Pro rychlý kontakt, například kdyby lektorka onemocněla.</p></div>
+          <div class="field"><label for="rodic-email">E-mail <span class="povinne">*</span></label><input type="email" id="rodic-email" name="rodic_email" autocomplete="email" maxlength="120" required><p class="hint">Na tento e-mail vám zašleme platební údaje, potvrzení platby a připomenutí lekce.</p></div>
+          <div class="field"><label for="rodic-tel">Telefon <span class="povinne">*</span></label><input type="tel" id="rodic-tel" name="rodic_tel" autocomplete="tel" maxlength="30" required><p class="hint">Pro rychlé spojení v případě změn nebo nenadálých situací.</p></div>
         </div>
       </fieldset>
 
@@ -85,21 +86,36 @@
         <legend>Souhlasy</legend>
         <div class="info-storno">
           <h2 class="h-mala">Storno podmínky</h2>
-          <p>Přihlášku můžete zrušit odkazem z e-mailu. Při zrušení nejpozději 24 hodin před lekcí vám vrátíme celé kurzovné na účet, nejpozději do 14 dnů od zrušení. Při pozdějším zrušení kurzovné propadá, protože suroviny už máme nakoupené a připravené. Za sebe ale můžete poslat někoho jiného. Pokud lekci zrušíme my, vyberete si jiný termín, nebo vám vrátíme peníze.</p>
+          <p>Víme, že s dětmi nejde vždy vše podle plánu. Pokud se nemůžete lekce zúčastnit, přihlášku jednoduše zrušíte prostřednictvím odkazu v e-mailu.</p>
+          <ul>
+            <li><strong>Zrušení nejpozději 24 hodin před lekcí:</strong> vrátíme vám celou uhrazenou částku na účet do 14 dnů od zrušení.</li>
+            <li><strong>Zrušení méně než 24 hodin před lekcí:</strong> kurzovné již nevracíme, protože materiály máme nakoupené a připravené. Své místo ale můžete přenechat někomu jinému.</li>
+            <li><strong>Zrušení lekce z naší strany:</strong> nabídneme vám náhradní termín, nebo vám vrátíme celou uhrazenou částku. Výběr je na vás.</li>
+          </ul>
           <p class="mala">Pořadatel: Nespěch, z.&nbsp;s., Martinice 41, 259&nbsp;01 Votice. Lekce vedou Karolína a Eliška. Kontakt: <span data-kontakt>info@sneci-tempo.cz</span></p>
         </div>
         <label class="souhlas"><input type="checkbox" name="souhlas_podminky" required><span>Potvrzuji, že jsem se seznámil/a s <a href="podminky.html" target="_blank">obchodními podmínkami (včetně storna) a provozním a bezpečnostním řádem lekce</a> a souhlasím s nimi. Beru na vědomí, že lekce probíhá bez hlídání a po celou dobu nesu plnou odpovědnost za bezpečnost svého dítěte, zejména za to, aby nevdechlo či nesnědlo drobné herní komponenty. <span class="povinne">*</span></span></label>
         <label class="souhlas"><input type="checkbox" name="gdpr_vedomi" required><span>Beru na vědomí, že pořadatel Nespěch, z.&nbsp;s. zpracovává uvedené osobní údaje moje a mého dítěte za účelem organizace lekce, evidence plateb a nezbytné komunikace. Podrobnosti včetně doby uchování jsou v <a href="gdpr.html" target="_blank">informacích o ochraně osobních údajů</a>. <span class="povinne">*</span></span></label>
 
         <div class="field volba" role="radiogroup" aria-labelledby="foto-otazka">
-          <p class="label" id="foto-otazka">Fotografie ručiček <span class="povinne">*</span></p>
-          <p class="hint">Souhlasíte, aby pořadatel během lekce fotil detailně výhradně ruce dítěte a herní pomůcky (bez obličeje a bez možnosti dítě poznat) a použil fotky k propagaci lekcí na webu a sociálních sítích? Souhlas je dobrovolný, platí 3 roky a můžete ho kdykoli odvolat e-mailem na <span data-kontakt>info@sneci-tempo.cz</span>.</p>
-          <label class="souhlas"><input type="radio" name="foto" value="ano" required><span><strong>Souhlasím</strong> s focením ručiček a pomůcek pro propagaci.</span></label>
-          <label class="souhlas"><input type="radio" name="foto" value="ne"><span><strong>Nesouhlasím</strong> s pořizováním jakýchkoli fotografií.</span></label>
+          <p class="label" id="foto-otazka">Fotografie z lekce <span class="povinne">*</span></p>
+          <p class="hint">Během lekcí rádi zachycujeme malé okamžiky objevování. Fotíme pouze detaily dětských ručiček a herních pomůcek, bez obličejů a možnosti identifikace dítěte. Fotografie využíváme k propagaci lekcí na webu a sociálních sítích.</p>
+          <p class="hint">Souhlas je dobrovolný, platí 3 roky a můžete jej kdykoli odvolat e-mailem na <span data-kontakt>info@sneci-tempo.cz</span>.</p>
+          <label class="souhlas"><input type="radio" name="foto" value="ano" required><span><strong>Souhlasím</strong> s pořizováním a zveřejňováním těchto fotografií.</span></label>
+          <label class="souhlas"><input type="radio" name="foto" value="ne"><span><strong>Nesouhlasím</strong> s pořizováním fotografií mého dítěte.</span></label>
         </div>
 
-        <label class="souhlas"><input type="checkbox" name="novinky"><span>Chci dostávat e-mailem informace o nových termínech. Nepovinné, odhlásit se jde kdykoli.</span></label>
-        <label class="souhlas"><input type="checkbox" name="nechci_dotaznik"><span>Po lekci posíláme krátký dotazník, jak se vám líbilo. Pokud ho nechcete, zaškrtněte. Odhlásit se jde i později z každého dotazníku.</span></label>
+        <div class="field volba">
+          <p class="label">Novinky ze Šnečího tempa</p>
+          <label class="souhlas"><input type="checkbox" name="novinky"><span>Chci dostávat e-mailem informace o nových termínech lekcí mezi prvními.</span></label>
+          <p class="hint">Odběr je dobrovolný a můžete jej kdykoli zrušit.</p>
+        </div>
+
+        <div class="field volba">
+          <p class="label">Zpětná vazba</p>
+          <p class="hint">Po lekci vám rádi zašleme krátký dotazník. Vaše zpětná vazba nám pomáhá dělat Smyslohraní ještě lepší.</p>
+          <label class="souhlas"><input type="checkbox" name="nechci_dotaznik"><span>Nepřeji si dostávat dotazníky po lekcích.</span></label>
+        </div>
       </fieldset>
 
       <!-- Past na spamovací roboty: člověk toto pole nevidí. -->
@@ -124,8 +140,8 @@
   </div>
 </footer>
 <script src="assets/js/qrcode.js?v=18ae399f"></script>
-<script src="data.js?v=5050b9f7"></script>
-<script src="app.js?v=90b1d577"></script>
+<script src="data.js?v=1ccb9143"></script>
+<script src="app.js?v=b062eeb3"></script>
 <script src="assets/js/typografie.js?v=96d11976"></script>
 </body>
 </html>
