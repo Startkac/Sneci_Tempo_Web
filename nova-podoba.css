@@ -275,3 +275,15 @@
 @media (max-width: 1100px) { body.has-mobile-cta { padding-bottom: 0; } .has-mobile-cta .site-footer { padding-bottom: 112px; } }
 .preskocit { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--papir); color: var(--salvej-tmava); font-weight: 700; padding: 10px 16px; border-radius: 0 0 12px 12px; }
 .preskocit:focus { top: 0; }
+
+/* ---------- Dodatečné úpravy po kontrole ---------- */
+/* Tablet na výšku: medailonky pod sebou, vedle sebe jsou sloupce moc úzké */
+@media (min-width: 601px) and (max-width: 1099px) { .nova #o-nas .cards { grid-template-columns: 1fr; } }
+/* E-mailová adresa se nezalomí uprostřed */
+a[href^="mailto:"], [data-kontakt] { white-space: nowrap; }
+/* Dotazník: nevybraná hvězda má obrys, vybraná je plná */
+.moje .hvezdy label { color: transparent; -webkit-text-stroke: 1.5px var(--salvej); }
+.moje .hvezdy input:checked ~ label, .moje .hvezdy label:hover, .moje .hvezdy label:hover ~ label { -webkit-text-stroke-color: var(--terakota); }
+/* Zrušení přihlášky není hlavní tlačítko stránky */
+.moje form:has(input[name="akce"][value="storno"]) .btn { background: transparent; color: var(--salvej-tmava); border-color: var(--salvej); }
+.moje form:has(input[name="akce"][value="storno"]) .btn:hover { background: var(--salvej-svetla); }
