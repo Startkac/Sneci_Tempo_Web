@@ -1,6 +1,8 @@
 /* Šnečí tempo – chování stránek: menu na mobilu, výpis termínů, přihláška. */
 (function () {
   var D = window.SNECI_DATA || { mista: [], terminy: [] };
+  // „8:30“ musí být před „10:00“, proto se hodina doplní nulou
+  function podleCasu(a, b) { return (a.datum + ("0" + a.od).slice(-5)).localeCompare(b.datum + ("0" + b.od).slice(-5)); }
   var DNY = ["neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"];
 
   function el(tag, attrs, text) {
@@ -93,7 +95,7 @@
         blok.appendChild(h);
         var seznam = el("div", { "class": "terminy" });
         D.terminy.filter(function (t) { return t.mesto === m.id; })
-          .sort(function (a, b) { return a.datum.localeCompare(b.datum); })
+          .sort(podleCasu)
           .forEach(function (t) {
             var v = volno(t);
             var karta = el("article", { "class": "termin" + (v === 0 ? " plno" : (v <= 3 ? " skoro" : "")) });
@@ -186,7 +188,7 @@
       var drive = sel.value;
       sel.querySelectorAll("optgroup").forEach(function (g) { g.remove(); });
       D.mista.forEach(function (m) {
-        var tt = D.terminy.filter(function (t) { return t.mesto === m.id; }).sort(function (a, b) { return (a.datum + a.od).localeCompare(b.datum + b.od); });
+        var tt = D.terminy.filter(function (t) { return t.mesto === m.id; }).sort(podleCasu);
         if (!tt.length) return;
         var g = el("optgroup", { label: m.nazev });
         tt.forEach(function (t) {
@@ -524,4 +526,30 @@
   io.observe(radek);
 })();
 
-
+/* Formulář pro spolupráci (jen na hlavní stránce) */
+(function () {
+  var D = window.SNECI_DATA || {}, fs = document.getElementById("form-spoluprace");
+  if (!fs) return;
+  var stav = document.getElementById("sp-stav"), tlacitko = fs.querySelector("button");
+  function ukaz(text, chyba) { stav.textContent = text; stav.className = "sp-stav" + (chyba ? " chyba" : ""); }
+  fs.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (tlacitko.disabled) return;
+    var d = { typ: "spoluprace" }, spatne = null;
+    ["jmeno", "email", "zprava", "web"].forEach(function (n) { d[n] = fs.elements[n].value.trim(); });
+    [["jmeno", !!d.jmeno], ["email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)], ["zprava", !!d.zprava]].forEach(function (x) {
+      var pole = fs.elements[x[0]];
+      pole.classList.toggle("chyba-pole", !x[1]); pole.setAttribute("aria-invalid", String(!x[1]));
+      if (!x[1] && !spatne) spatne = pole;
+    });
+    if (spatne) { ukaz("Vyplňte prosím jméno, platný e-mail a zprávu.", true); spatne.focus(); return; }
+    function hotovo() { fs.hidden = true; ukaz("Děkujeme, zpráva je u nás. Ozveme se vám na " + d.email + "."); stav.focus(); }
+    if (!D.apiUrl) { hotovo(); return; }
+    tlacitko.disabled = true; tlacitko.textContent = "Odesíláme…"; ukaz("");
+    fetch(D.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (v) { if (v.ok) hotovo(); else ukaz(v.chyba || "Zprávu se nepodařilo odeslat.", true); })
+      .catch(function () { ukaz("Zprávu se nepodařilo odeslat. Napište nám prosím na " + (D.kontaktEmail || "info@sneci-tempo.cz") + ".", true); })
+      .then(function () { tlacitko.disabled = false; tlacitko.textContent = "Odeslat zprávu"; });
+  });
+})();

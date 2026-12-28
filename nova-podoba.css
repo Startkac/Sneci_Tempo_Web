@@ -253,3 +253,14 @@
 .moje .hvezdy label { font-size: 44px; line-height: 1; min-width: 44px; text-align: center; color: #CDBE9F; cursor: pointer; margin: 0; }
 .moje .hvezdy input:checked ~ label, .moje .hvezdy label:hover, .moje .hvezdy label:hover ~ label { color: var(--terakota); }
 .moje .hvezdy input:focus-visible + label { outline: 3px solid var(--salvej-tmava); outline-offset: 2px; border-radius: 6px; }
+
+/* formulář pro spolupráci */
+.spoluprace { display: grid; gap: 28px; }
+.spoluprace .section-head { margin-bottom: 0; }
+.spoluprace .hint { font-size: var(--fs-s); margin: 0 0 14px; }
+.nova .spoluprace input, .nova .spoluprace textarea { border-color: var(--salvej); }
+.nova .spoluprace .chyba-pole { border-color: var(--terakota-tmava); }
+.sp-stav { margin: 14px 0 0; font-weight: 700; }
+.sp-stav:empty { display: none; }
+.sp-stav.chyba { color: var(--terakota-tmava); }
+@media (min-width: 900px) { .spoluprace { grid-template-columns: 1fr 1.1fr; gap: 6vw; } }

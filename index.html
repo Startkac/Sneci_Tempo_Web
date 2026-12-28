@@ -203,9 +203,32 @@
     </div>
   </section>
 
+  <!-- 8. Spolupráce -->
+  <section class="alt" id="spoluprace">
+    <div class="wrap spoluprace">
+      <div class="section-head">
+        <p class="pilulka">Spolupráce</p>
+        <h2>Chcete s námi <span class="akcent">spolupracovat?</span></h2>
+        <p>Máte prostor, nápad, oslavu či jinou akci, kde by se Smyslohraní hodilo? Napište nám pár vět a ozveme se vám.</p>
+      </div>
+      <div>
+        <form id="form-spoluprace" novalidate>
+          <div class="field"><label for="sp-jmeno">Jméno, případně organizace <span class="povinne">*</span></label><input type="text" id="sp-jmeno" name="jmeno" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="sp-email">E-mail <span class="povinne">*</span></label><input type="email" id="sp-email" name="email" autocomplete="email" maxlength="120" required></div>
+          <div class="field"><label for="sp-zprava">O co by šlo? <span class="povinne">*</span></label><textarea id="sp-zprava" name="zprava" rows="4" maxlength="2000" required></textarea></div>
+          <!-- Past na spamovací roboty: člověk toto pole nevidí. -->
+          <div class="skryte" aria-hidden="true"><label for="sp-web">Nevyplňujte</label><input type="text" id="sp-web" name="web" tabindex="-1" autocomplete="off"></div>
+          <p class="hint">Údaje použijeme jen k vyřízení vaší zprávy. Více v <a href="gdpr.html">ochraně osobních údajů</a>.</p>
+          <button class="btn btn-primary" type="submit">Odeslat zprávu</button>
+        </form>
+        <p class="sp-stav" id="sp-stav" role="status" tabindex="-1"></p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<!-- 8. Kontakt a patička -->
+<!-- 9. Kontakt a patička -->
 <footer class="site-footer" id="kontakt">
   <div class="wrap">
     <p class="pilulka pilulka-svetla">Kontakt</p>
