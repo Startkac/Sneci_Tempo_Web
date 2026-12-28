@@ -6,7 +6,7 @@
   var miska = document.querySelector("[data-miska]");
   if (!miska) return;
   var tac = miska.querySelector(".miska-tac"), platno = tac.querySelector("canvas");
-  var kroky = miska.querySelectorAll(".miska-kroky li"), napoveda = miska.querySelector(".miska-napoveda");
+  var napoveda = miska.querySelector(".miska-napoveda");
   // Kreslí grafická karta (WebGL). Kde není, kreslí se stejná rýže obyčejně ve 2D.
   var gl = platno.getContext("webgl", { alpha: true, antialias: false }), g = gl ? null : platno.getContext("2d");
   if (!gl && !g) return;
@@ -199,7 +199,6 @@
     vraci = true; napoveda.hidden = true; spust();
   });
 
-  var krok = -1;
   function smycka(cas) {
     var o = tac.getBoundingClientRect(), vh = window.innerHeight, videt = o.bottom > 0 && o.top < vh;
     var dt = Math.min(50, Math.max(0, cas - minulyCas)); minulyCas = cas; // po návratu na kartu animace nepřeskočí
@@ -212,8 +211,6 @@
       if (zbyva < .3) { ux.fill(0); uy.fill(0); vraci = false; }
       spinave = true;
     }
-    var ted = p < KRESLI[0] ? 0 : p < 1 ? 1 : 2;
-    if (ted !== krok) { krok = ted; kroky.forEach(function (li, i) { li.className = i === ted ? "ted" : ""; }); }
     if (spinave && videt && n) { kresli(); spinave = false; }
     if (videt && ((zacalo && p < 1) || vraci)) requestAnimationFrame(smycka); else bezi = false;
   }
