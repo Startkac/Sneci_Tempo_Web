@@ -264,3 +264,14 @@
 .sp-stav:empty { display: none; }
 .sp-stav.chyba { color: var(--terakota-tmava); }
 @media (min-width: 900px) { .spoluprace { grid-template-columns: 1fr 1.1fr; gap: 6vw; } }
+
+/* ---------- Úpravy po kontrole živého webu ---------- */
+.nova #mista a { color: var(--terakota-nejtmavsi); }
+.nova #smyslohrani .pilulka { color: var(--text); }
+.nova #chyby:not(:empty) { margin-bottom: 16px; }
+.nova .platba h2:focus, .nova main:focus { outline: none; }
+.site-footer :focus-visible { outline-color: #fff; }
+.nova #smyslohrani :focus-visible { outline-color: var(--salvej-tmava); }
+@media (max-width: 1100px) { body.has-mobile-cta { padding-bottom: 0; } .has-mobile-cta .site-footer { padding-bottom: 112px; } }
+.preskocit { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--papir); color: var(--salvej-tmava); font-weight: 700; padding: 10px 16px; border-radius: 0 0 12px 12px; }
+.preskocit:focus { top: 0; }

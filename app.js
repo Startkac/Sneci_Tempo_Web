@@ -77,7 +77,7 @@
 
     function tlacitko(id, text) {
       var b = el("button", { type: "button", "class": "filtr", "aria-pressed": id === aktivni ? "true" : "false" }, text);
-      b.addEventListener("click", function () { aktivni = id; vykresli(); });
+      b.addEventListener("click", function () { aktivni = id; vykresli(); filtry.querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); });
       return b;
     }
     function vykresli() {
@@ -118,10 +118,11 @@
             for (var k = 0; k < t.kapacita; k++) kulicky.appendChild(el("i", k < t.obsazeno ? { "class": "obs" } : null));
             obs.appendChild(kulicky);
             karta.appendChild(obs);
+            var popis = ", " + DNY[den.getDay()] + " " + den.getDate() + ". " + (den.getMonth() + 1) + ". " + t.od + ", " + m.nazev; // pro čtečky: ke kterému termínu tlačítko patří
             if (v > 0) {
-              karta.appendChild(el("a", { "class": "btn btn-primary btn-sm", href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Přihlásit"));
+              karta.appendChild(el("a", { "class": "btn btn-primary btn-sm", "aria-label": "Přihlásit" + popis, href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Přihlásit"));
             } else { // plná lekce: přihláška na seznam náhradníků (stejný formulář, bez platby)
-              karta.appendChild(el("a", { "class": "btn btn-secondary btn-sm", href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Chci být náhradník"));
+              karta.appendChild(el("a", { "class": "btn btn-secondary btn-sm", "aria-label": "Chci být náhradník" + popis, href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Chci být náhradník"));
             }
             seznam.appendChild(karta);
           });
@@ -193,7 +194,7 @@
         var g = el("optgroup", { label: m.nazev });
         tt.forEach(function (t) {
           var v = volno(t);
-          var o = el("option", { value: t.id }, datumText(t.datum) + ", " + t.od + " – " + t.tema + (v === 0 ? " (plno, jen náhradníci)" : " (volno " + v + ")"));
+          var o = el("option", { value: t.id }, datumText(t.datum).replace(/ \d{4}$/, "") + ", " + t.od + (v === 0 ? ", plno" : ", volno " + v) + " – " + t.tema);
           g.appendChild(o);
         });
         sel.appendChild(g);
@@ -321,8 +322,14 @@
       };
     }
     function zkontroluj(d) {
-      form.querySelectorAll(".chyba-pole").forEach(function (x) { x.classList.remove("chyba-pole"); x.removeAttribute("aria-invalid"); });
-      form.querySelectorAll(".chyba-text").forEach(function (x) { x.remove(); });
+      form.querySelectorAll(".chyba-pole, .chyba-volba").forEach(function (x) { x.classList.remove("chyba-pole", "chyba-volba"); x.removeAttribute("aria-invalid"); });
+      form.querySelectorAll(".chyba-text").forEach(function (x) {
+        form.querySelectorAll('[aria-describedby~="' + x.id + '"]').forEach(function (p) {
+          var zbyle = p.getAttribute("aria-describedby").split(" ").filter(function (i) { return i !== x.id; }).join(" ");
+          if (zbyle) p.setAttribute("aria-describedby", zbyle); else p.removeAttribute("aria-describedby");
+        });
+        x.remove();
+      });
       form.querySelectorAll(".souhlas.chyba").forEach(function (x) { x.classList.remove("chyba"); });
       var ch = [], prvni = null;
       function hlaska(kam, text) {
@@ -337,7 +344,8 @@
         if (prvek.type === "checkbox" || prvek.type === "radio") {
           var lab = prvek.closest(".volba") || prvek.closest(".souhlas");
           lab.classList.add("chyba");
-          if (!(lab.nextElementSibling && lab.nextElementSibling.classList.contains("chyba-text"))) hlaska(lab, zprava || "Toto je potřeba potvrdit.");
+          if (!(lab.nextElementSibling && lab.nextElementSibling.classList.contains("chyba-text"))) prvek.setAttribute("aria-describedby", hlaska(lab, zprava || "Toto je potřeba potvrdit."));
+          prvek.setAttribute("aria-invalid", "true"); prvek.classList.add("chyba-volba");
         } else {
           prvek.classList.add("chyba-pole"); prvek.setAttribute("aria-invalid", "true");
           var id = hlaska(prvek.closest(".field") ? prvek.closest(".field").querySelector(".hint") || prvek : prvek, zprava || "Vyplňte prosím " + text + ".");
@@ -353,7 +361,7 @@
       if (d.rodic_tel.replace(/\D/g, "").length < 9) spatne("telefon", form.elements.rodic_tel, "Zadejte telefon, aspoň 9 číslic.");
       detiBox.querySelectorAll(".dite").forEach(function (box, i) {
         if (!d.deti[i].jmeno) spatne("jméno " + (i + 1) + ". dítěte", box.querySelector("[data-dite-jmeno]"));
-        if (!d.deti[i].narozen) { spatne("měsíc a rok narození " + (i + 1) + ". dítěte", box.querySelector("[data-dite-mesic]")); box.querySelector("[data-dite-rok]").classList.add("chyba-pole"); }
+        if (!d.deti[i].narozen) { spatne("měsíc a rok narození " + (i + 1) + ". dítěte", box.querySelector("[data-dite-mesic]")); var rokEl = box.querySelector("[data-dite-rok]"); rokEl.classList.add("chyba-pole"); rokEl.setAttribute("aria-invalid", "true"); }
       });
       if (!d.souhlas_podminky) spatne("souhlas s provozním řádem a storno podmínkami", form.elements.souhlas_podminky);
       if (!d.gdpr_vedomi) spatne("potvrzení informací o osobních údajích", form.elements.gdpr_vedomi);
@@ -382,6 +390,7 @@
       box.appendChild(el("p", { "class": "podpis" }, "Kája a Eliška"));
       out.appendChild(box);
       form.hidden = true;
+      var nadpis = box.querySelector("h2"); nadpis.tabIndex = -1; nadpis.focus({ preventScroll: true }); // čtečka i klávesnice pokračují potvrzením
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function ukazPlatbu(v) {
@@ -420,6 +429,7 @@
       if (v.den) box.appendChild(el("p", { "class": "podpis" }, "Kája a Eliška"));
       out.appendChild(box);
       form.hidden = true;
+      var nadpis = box.querySelector("h2"); nadpis.tabIndex = -1; nadpis.focus({ preventScroll: true }); // čtečka i klávesnice pokračují potvrzením
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
