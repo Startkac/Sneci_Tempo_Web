@@ -316,7 +316,7 @@
         poznamka: f.poznamka.value.trim(),
         souhlas_podminky: f.souhlas_podminky.checked,
         gdpr_vedomi: f.gdpr_vedomi.checked,
-        foto: fotoEl ? fotoEl.value : "",
+        foto: fotoEl && fotoEl.value === "ano" ? "ano" : "ne", // nezaškrtnuto = nesouhlasí
         novinky: f.novinky.checked,
         nechci_dotaznik: f.nechci_dotaznik ? f.nechci_dotaznik.checked : false,
         nahradnik: jeNahradnik(),
@@ -367,7 +367,6 @@
       });
       if (!d.souhlas_podminky) spatne("souhlas s provozním řádem a storno podmínkami", form.elements.souhlas_podminky);
       if (!d.gdpr_vedomi) spatne("potvrzení informací o osobních údajích", form.elements.gdpr_vedomi);
-      if (!d.foto) spatne("volba u fotografií z lekce", form.querySelector("input[name=foto]"), "Vyberte prosím jednu možnost.");
       if (prvni) { prvni.focus({ preventScroll: true }); prvni.scrollIntoView({ block: "center" }); }
       return ch;
     }

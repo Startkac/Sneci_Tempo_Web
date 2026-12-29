@@ -83,7 +83,7 @@
       </fieldset>
 
       <fieldset class="form-card">
-        <legend>Souhlasy</legend>
+        <legend>Povinné souhlasy</legend>
         <div class="info-storno">
           <h2 class="h-mala">Storno podmínky</h2>
           <p>Víme, že s dětmi nejde vždy vše podle plánu. Pokud se nemůžete lekce zúčastnit, přihlášku jednoduše zrušíte prostřednictvím odkazu v e-mailu.</p>
@@ -97,12 +97,15 @@
         <label class="souhlas"><input type="checkbox" name="souhlas_podminky" required><span>Potvrzuji, že jsem se seznámil/a s <a href="podminky.html" target="_blank">obchodními podmínkami (včetně storna) a provozním a bezpečnostním řádem lekce</a> a souhlasím s nimi. Beru na vědomí, že lekce probíhá bez hlídání a po celou dobu nesu plnou odpovědnost za bezpečnost svého dítěte, zejména za to, aby nevdechlo či nesnědlo drobné herní komponenty. <span class="povinne">*</span></span></label>
         <label class="souhlas"><input type="checkbox" name="gdpr_vedomi" required><span>Beru na vědomí, že pořadatel Nespěch, z.&nbsp;s. zpracovává uvedené osobní údaje moje a mého dítěte za účelem organizace lekce, evidence plateb a nezbytné komunikace. Podrobnosti včetně doby uchování jsou v <a href="gdpr.html" target="_blank">informacích o ochraně osobních údajů</a>. <span class="povinne">*</span></span></label>
 
-        <div class="field volba" role="radiogroup" aria-labelledby="foto-otazka">
-          <p class="label" id="foto-otazka">Fotografie z lekce <span class="povinne">*</span></p>
+      </fieldset>
+
+      <fieldset class="form-card">
+        <legend>Nepovinné souhlasy</legend>
+        <div class="field volba">
+          <p class="label">Fotografie z lekce</p>
           <p class="hint">Během lekcí rádi zachycujeme malé okamžiky objevování. Fotíme pouze detaily dětských ručiček a herních pomůcek, bez obličejů a možnosti identifikace dítěte. Fotografie využíváme k propagaci lekcí na webu a sociálních sítích.</p>
           <p class="hint">Souhlas je dobrovolný, platí 3 roky a můžete jej kdykoli odvolat e-mailem na <span data-kontakt>info@sneci-tempo.cz</span>.</p>
-          <label class="souhlas"><input type="radio" name="foto" value="ano" required><span><strong>Souhlasím</strong> s pořizováním a zveřejňováním těchto fotografií.</span></label>
-          <label class="souhlas"><input type="radio" name="foto" value="ne"><span><strong>Nesouhlasím</strong> s pořizováním fotografií mého dítěte.</span></label>
+          <label class="souhlas"><input type="checkbox" name="foto" value="ano"><span><strong>Souhlasím</strong> s pořizováním a zveřejňováním těchto fotografií.</span></label>
         </div>
 
         <div class="field volba">
@@ -141,7 +144,7 @@
 </footer>
 <script src="assets/js/qrcode.js?v=18ae399f"></script>
 <script src="data.js?v=1ccb9143"></script>
-<script src="app.js?v=b062eeb3"></script>
+<script src="app.js?v=b698f615"></script>
 <script src="assets/js/typografie.js?v=96d11976"></script>
 </body>
 </html>
