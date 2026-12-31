@@ -290,3 +290,6 @@ a[href^="mailto:"], [data-kontakt] { white-space: nowrap; }
 /* Zrušení přihlášky není hlavní tlačítko stránky */
 .moje form:has(input[name="akce"][value="storno"]) .btn { background: transparent; color: var(--salvej-tmava); border-color: var(--salvej); }
 .moje form:has(input[name="akce"][value="storno"]) .btn:hover { background: var(--salvej-svetla); }
+/* Místo tlačítka: přihlášky se uzavírají 2 hodiny před lekcí */
+.nova .termin .uzavreno { grid-area: btn; align-self: center; justify-self: end; max-width: 9em; margin: 0; font-size: var(--fs-s); line-height: 1.35; text-align: right; color: var(--text-tlumeny); }
+@media (max-width: 759px) { .nova .termin.plno .uzavreno { justify-self: start; max-width: none; margin-top: 6px; } }

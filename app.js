@@ -70,6 +70,12 @@
   var NENACTENO = D.apiUrl && !D.zTabulky ? "Termíny se teď nepodařilo načíst. Zkuste prosím stránku obnovit." : "";
   if (legenda && NENACTENO) { legenda.textContent = NENACTENO; legenda.hidden = false; }
 
+  /* Přihlášky (i náhradníků) se uzavírají 2 hodiny před začátkem lekce. Stejnou hranici hlídá skript (PRIHLASKY_NEJPOZDEJI_H). */
+  function uzavreno(t) {
+    var z = new Date(t.datum + "T" + ("0" + t.od).slice(-5) + ":00");
+    return z - new Date() < 2 * 3600000;
+  }
+
   /* ---------- Výpis termínů na hlavní stránce ---------- */
   var vypis = document.getElementById("vypis-terminu");
   if (vypis) {
@@ -121,7 +127,9 @@
             obs.appendChild(kulicky);
             karta.appendChild(obs);
             var popis = ", " + DNY[den.getDay()] + " " + den.getDate() + ". " + (den.getMonth() + 1) + ". " + t.od + ", " + m.nazev; // pro čtečky: ke kterému termínu tlačítko patří
-            if (v > 0) {
+            if (uzavreno(t)) {
+              karta.appendChild(el("p", { "class": "uzavreno" }, "Přihlášky už jsou uzavřené."));
+            } else if (v > 0) {
               karta.appendChild(el("a", { "class": "btn btn-primary btn-sm", "aria-label": "Přihlásit" + popis, href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Přihlásit"));
             } else { // plná lekce: přihláška na seznam náhradníků (stejný formulář, bez platby)
               karta.appendChild(el("a", { "class": "btn btn-secondary btn-sm", "aria-label": "Chci být náhradník" + popis, href: "prihlaska.html?termin=" + encodeURIComponent(t.id) }, "Chci být náhradník"));
@@ -191,7 +199,7 @@
       var drive = sel.value;
       sel.querySelectorAll("optgroup").forEach(function (g) { g.remove(); });
       D.mista.forEach(function (m) {
-        var tt = D.terminy.filter(function (t) { return t.mesto === m.id; }).sort(podleCasu);
+        var tt = D.terminy.filter(function (t) { return t.mesto === m.id && !uzavreno(t); }).sort(podleCasu);
         if (!tt.length) return;
         var g = el("optgroup", { label: m.nazev });
         tt.forEach(function (t) {
@@ -201,11 +209,11 @@
         });
         sel.appendChild(g);
       });
-      if (drive && D.terminy.some(function (t) { return t.id === drive; })) sel.value = drive;
+      if (drive && D.terminy.some(function (t) { return t.id === drive && !uzavreno(t); })) sel.value = drive;
     }
     naplnTerminy();
     var zUrl = new URLSearchParams(location.search).get("termin");
-    if (zUrl && D.terminy.some(function (t) { return t.id === zUrl; })) sel.value = zUrl;
+    if (zUrl && D.terminy.some(function (t) { return t.id === zUrl && !uzavreno(t); })) sel.value = zUrl;
 
     function poleDitete(i) {
       var box = el("div", { "class": "dite" });
