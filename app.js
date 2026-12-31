@@ -143,6 +143,26 @@
     vykresli();
   }
 
+  /* Témata nad termíny: každé je vidět jen do začátku své poslední lekce v daném měsíci, pak zmizí samo.
+     Když se dva měsíce překrývají, ukážou se obě zmenšená (třída „vic“) a na telefonu se text rozbalí tlačítkem. */
+  function ukazTemata() {
+    var obal = document.querySelector(".temata"), videt = 0;
+    if (!obal) return;
+    obal.querySelectorAll(".tema-mesice").forEach(function (b) {
+      b.hidden = !D.terminy.some(function (t) {
+        return t.tema.trim().toLowerCase() === b.dataset.tema.toLowerCase() && t.datum.slice(0, 7) === b.dataset.mesic && new Date(t.datum + "T" + ("0" + t.od).slice(-5) + ":00") > new Date();
+      });
+      if (!b.hidden) videt++;
+      if (!b.querySelector(".tema-vic")) {
+        var v = el("button", { type: "button", "class": "tema-vic", "aria-expanded": "false" }, "O tématu");
+        v.addEventListener("click", function () { v.setAttribute("aria-expanded", b.classList.toggle("otevreno") ? "true" : "false"); });
+        b.querySelector("h3").after(v);
+      }
+    });
+    obal.classList.toggle("vic", videt > 1);
+  }
+  ukazTemata();
+
   /* Seznam míst */
   var mistaEl = document.getElementById("seznam-mist");
   if (mistaEl) {

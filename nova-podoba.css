@@ -293,3 +293,66 @@ a[href^="mailto:"], [data-kontakt] { white-space: nowrap; }
 /* Místo tlačítka: přihlášky se uzavírají 2 hodiny před lekcí */
 .nova .termin .uzavreno { grid-area: btn; align-self: center; justify-self: end; max-width: 9em; margin: 0; font-size: var(--fs-s); line-height: 1.35; text-align: right; color: var(--text-tlumeny); }
 @media (max-width: 759px) { .nova .termin.plno .uzavreno { justify-self: start; max-width: none; margin-top: 6px; } }
+
+/* ---------- Fotky ---------- */
+.fotka { display: block; border-radius: 18px; overflow: hidden; background: var(--salvej-svetla); cursor: zoom-in; }
+.fotka img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.galerie { margin-bottom: clamp(40px, 6vw, 80px); }
+.nova .galerie h3, .nova .tema-mesice h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: .3em; }
+.galerie > p { max-width: 62ch; margin: 0 0 20px; }
+.galerie-mrizka { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.galerie-mrizka .fotka { aspect-ratio: 1; }
+.tema-mesice { margin-bottom: 26px; display: grid; gap: 14px; }
+.tema-mesice[hidden] { display: none; }
+.tema-mesice p { margin: 0; max-width: 62ch; }
+.tema-fotky { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; height: clamp(130px, 36vw, 250px); }
+.tema-fotky .fotka { min-height: 0; }
+.spoluprace-foto .fotka { aspect-ratio: 4 / 3; }
+@media (min-width: 760px) {
+  .galerie-mrizka { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .galerie-mrizka .fotka { aspect-ratio: 4 / 3; }
+  .tema-fotky { gap: 12px; }
+}
+@media (min-width: 900px) {
+  .tema-mesice { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 4vw; align-items: center; }
+  .tema-fotky { height: clamp(200px, 17vw, 260px); }
+  /* Spolupráce: text a fotka vedle sebe, formulář pod nimi přes celou šířku */
+  .spoluprace { gap: 40px 6vw; }
+  .spoluprace-foto { position: relative; }
+  .spoluprace-foto .fotka { position: absolute; inset: 0; aspect-ratio: auto; }
+  .spoluprace > :last-child { grid-column: 1 / -1; }
+  #form-spoluprace { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 6vw; }
+  #form-spoluprace > :nth-child(n + 3) { grid-column: 1 / -1; }
+  #form-spoluprace .btn { justify-self: start; }
+}
+.fotka-okno { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; overflow: hidden; }
+.fotka-okno[open] { display: grid; place-items: center; }
+.fotka-okno::backdrop { background: rgba(52, 40, 30, .9); }
+.fotka-okno img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 140px); border-radius: 14px; display: block; }
+.fotka-okno button { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--papir); color: var(--salvej-tmava); cursor: pointer; }
+.fotka-okno button:focus-visible { outline: 3px solid var(--ruzova); outline-offset: 3px; }
+.okno-zavrit { top: 12px; right: 12px; }
+.okno-krok { bottom: 12px; }
+.okno-zpet { left: calc(50% - 96px); } .okno-dal { right: calc(50% - 96px); }
+.okno-pocet { position: absolute; bottom: 24px; margin: 0; color: #fff; font-weight: 700; line-height: 1; }
+.jedna .okno-krok, .jedna .okno-pocet { display: none; }
+/* Dvě témata najednou: zmenšená, jedna fotka u každého (další jsou po rozkliknutí) */
+.tema-vic { display: none; }
+.vic { display: grid; gap: 12px; margin-bottom: 20px; }
+.nova .vic .tema-mesice { margin: 0; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
+.nova .vic .tema-mesice[hidden] { display: none; }
+.vic .tema-fotky { order: -1; display: block; height: 92px; align-self: start; }
+.vic .tema-fotky .fotka { height: 100%; }
+.vic .tema-fotky .fotka + .fotka { display: none; }
+.nova .vic h3 { font-size: 1.3rem; line-height: 1.15; margin: 0; }
+@media (max-width: 759px) {
+  .vic p { display: none; }
+  .vic .otevreno p { display: block; margin-bottom: 6px; }
+  .vic .tema-vic { display: inline-block; min-height: 44px; padding: 0; border: 0; background: none; font: 700 var(--fs-base) var(--body); color: var(--terakota-tmava); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+}
+@media (min-width: 760px) {
+  .vic { grid-template-columns: 1fr 1fr; gap: 4vw; margin-bottom: 26px; }
+  .nova .vic .tema-mesice { grid-template-columns: 38% minmax(0, 1fr); gap: 20px; align-items: start; }
+  .vic .tema-fotky { height: 170px; }
+  .nova .vic h3 { margin-bottom: .35em; }
+}
